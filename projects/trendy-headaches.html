@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page setup -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- makes the page scale correctly on phones -->
+  <title>Trendy Headaches · Abbie Barnhardt</title>
+  <meta name="description" content="Trendy Headaches: a native iOS symptom and medication tracker built with SwiftUI and Supabase.">  <!-- shown in Google search results -->
+  <meta name="theme-color" content="#DCE9F6">  <!-- tints the browser bar on mobile -->
+
+  <!-- Fonts: Fraunces (headings) and Inter (body text) from Google Fonts.
+       If they fail to load, the fallbacks in style.css are used instead. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- The one shared stylesheet for the whole site.
+       "../" means "go up one folder", because this page lives in projects/ -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ TOP BAR (shared by project + work pages) ============ -->
+  <header class="topbar">
+    <a class="home-link" href="../index.html">Abbie Barnhardt</a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../work.html">Work</a>
+      <a href="../assets/Abbie_Barnhardt_Resume.pdf">Résumé</a>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       PROJECT PAGE: Trendy Headaches
+       Section order: Overview → Problem → Tech stack → Key features
+                      → (Results, only when there are results) → Screenshots
+       Each section is a white ".block" card.
+       ===================================================================== -->
+  <main id="main" class="page">
+    <a class="back" href="../index.html#projects">← Back to projects</a>
+
+    <!-- ---------- PAGE HEADER: badges, title, summary, tech, links ---------- -->
+    <header class="page-header">
+      <div class="badges"><span class="badge">Personal project</span><span class="badge live">V1 complete</span><span class="badge">V2 in development</span></div>
+      <h1>Trendy Headaches</h1>
+      <p class="lede">A native iOS app that helps people with chronic illnesses track symptoms and medications, then spot patterns they can bring to their doctors.</p>
+      <ul class="pills" aria-label="Technologies"><li>Swift</li><li>SwiftUI</li><li>Supabase</li><li>PostgreSQL</li><li>Row-Level Security</li></ul>
+      <div class="btn-row"><a class="btn" href="https://github.com/abbiebarnhardt19/Trendy-Headaches-V1">View V1 on GitHub</a><a class="btn ghost" href="https://github.com/abbiebarnhardt19/Trendy-Headaches-V2">View V2 on GitHub</a></div>
+    </header>
+
+    <!-- ---------- OVERVIEW ---------- -->
+    <section class="block" id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Overview</h2>
+      <p>Trendy Headaches is an iOS app for logging symptoms, triggers, and medications, with an analytics section that turns those logs into graphs, comparisons, and statistics.</p>
+      <p>The first version is fully working. I'm now rebuilding it as Version 2, with a redesigned interface, a smoother user flow, and reorganized code. It isn't on the App Store yet.</p>
+    </section>
+
+    <!-- ---------- THE PROBLEM ---------- -->
+    <section class="block" id="problem" aria-labelledby="problem-h">
+      <h2 id="problem-h">The problem</h2>
+      <p>I live with chronic migraines. Chronic illness is hard to describe from memory, and most tracking apps I tried were either paid or full of ads. I wanted a free, ad-free tool that keeps a clear record and makes patterns easy to see, so I built one.</p>
+    </section>
+
+    <!-- ---------- TECH STACK ---------- -->
+    <section class="block" id="stack" aria-labelledby="stack-h">
+      <h2 id="stack-h">Tech stack</h2>
+      <table class="stack-table">
+        <tbody>
+          <tr><th scope="row">Swift &amp; SwiftUI</th><td>Native iOS interface and app logic</td></tr>
+          <tr><th scope="row">Supabase</th><td>Authentication and cloud database</td></tr>
+          <tr><th scope="row">PostgreSQL</th><td>Relational schema: 7 tables in V1 covering users, logs, symptoms, medications, triggers, and side effects</td></tr>
+          <tr><th scope="row">Row-Level Security</th><td>Database rules so each user can only read and write their own health data</td></tr>
+          <tr><th scope="row">Swift Package Manager</th><td>Dependency management (supabase-swift)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ---------- KEY FEATURES (V1 and V2 side by side; stacks on mobile) ---------- -->
+    <section class="block" id="features" aria-labelledby="features-h">
+      <h2 id="features-h">Key features</h2>
+      <div class="cols">
+        <div>
+          <h3>Version 1 (complete)</h3>
+          <ul class="diamond-list">
+            <li>User accounts with secure authentication</li>
+            <li>Logging for symptoms, triggers, medications, and side effects</li>
+            <li>Analytics section with <strong>graph</strong>, <strong>comparison</strong>, and <strong>statistics</strong> views</li>
+            <li>Health data protected with row-level security</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Version 2 (in development)</h3>
+          <ul class="diamond-list">
+            <li>Redesigned interface and improved user flow</li>
+            <li>Sign-up with email confirmation and password reset through deep links</li>
+            <li>Guided onboarding to choose symptoms, add medications, and pick a color theme</li>
+            <li>Medication management that can keep earlier doses as history</li>
+            <li>History import from CSV, TSV, TXT, or JSON files, with severity rescaled to a 1–10 scale and duplicates skipped</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Coming in V2: daily logging, a table view of past logs, and rebuilt analytics charts.</p>
+    </section>
+
+    <!-- ---------- SCREENSHOTS ----------
+         "shots phone" = 3 tall iPhone-shaped boxes per row (2 per row on phones).
+         Replace each placeholder <div> with a <figure class="shot"> (see style.css §8). -->
+    <section class="block" id="screenshots" aria-labelledby="screenshots-h">
+      <h2 id="screenshots-h">Screenshots</h2>
+      <div class="shots phone">
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have th-v1-log.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>V1 home or logging screen</span>
+          <code>assets/img/th-v1-log.png</code>
+        </div>
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have th-v1-graph.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>V1 analytics: graph view</span>
+          <code>assets/img/th-v1-graph.png</code>
+        </div>
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have th-v1-stats.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>V1 analytics: comparison or statistics view</span>
+          <code>assets/img/th-v1-stats.png</code>
+        </div>
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have th-v2-onboarding.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>V2 onboarding: choosing symptoms</span>
+          <code>assets/img/th-v2-onboarding.png</code>
+        </div>
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have th-v2-meds.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>V2 medication management screen</span>
+          <code>assets/img/th-v2-meds.png</code>
+        </div>
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have th-v2-import.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>V2 history import result</span>
+          <code>assets/img/th-v2-import.png</code>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <p>© <span data-year>2026</span> Abbie Barnhardt · Built by hand with HTML, CSS, and a little JavaScript.</p>
+  </footer>
+
+  <!-- Optional enhancements; the site still works if this doesn't load -->
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

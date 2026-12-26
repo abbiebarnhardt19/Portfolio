@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page setup -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- makes the page scale correctly on phones -->
+  <title>Other Projects · Abbie Barnhardt</title>
+  <meta name="description" content="More projects by Abbie Barnhardt, including client work and personal apps.">  <!-- shown in Google search results -->
+  <meta name="theme-color" content="#DCE9F6">  <!-- tints the browser bar on mobile -->
+
+  <!-- Fonts: Fraunces (headings) and Inter (body text) from Google Fonts.
+       If they fail to load, the fallbacks in style.css are used instead. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- The one shared stylesheet for the whole site.
+       "../" means "go up one folder", because this page lives in projects/ -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ TOP BAR (shared by project + work pages) ============ -->
+  <header class="topbar">
+    <a class="home-link" href="../index.html">Abbie Barnhardt</a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../work.html">Work</a>
+      <a href="../assets/Abbie_Barnhardt_Resume.pdf">Résumé</a>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       OTHER PROJECTS: smaller projects in a compact list, then one shared
+       screenshot section at the bottom.
+       To add a project, copy one whole <li class="card no-thumb"> block.
+       NOTE: the title link stretches over the whole card (style.css §5),
+       so any EXTRA link inside a card needs position:relative; z-index:1
+       to stay clickable. See the Rolling Hills TODO below.
+       ===================================================================== -->
+  <main id="main" class="page">
+    <a class="back" href="../index.html#projects">← Back to projects</a>
+
+    <!-- ---------- PAGE HEADER ---------- -->
+    <header class="page-header">
+      <h1>Other projects</h1>
+      <p class="lede">Client work, personal apps, and what's coming next.</p>
+    </header>
+
+    <ul class="card-list">
+      <!-- ---------- Rolling Hills: live client site ---------- -->
+      <li class="card no-thumb">
+        <div>
+          <div class="badges" style="display:flex;gap:.5rem;margin-bottom:.6rem"><span class="badge live">Live · Client project</span></div>
+          <h3><a href="https://github.com/abbiebarnhardt19/rolling_hills">Rolling Hills Lawn Care <span class="arrow" aria-hidden="true">↗</span></a></h3>
+          <p>A responsive website for a lawn care business in Waukesha, Wisconsin. It's live for the client and lets customers call, text, or email directly.</p>
+          <ul class="pills" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>GitHub Pages</li></ul>
+          <!-- TODO: add the live site link here, e.g.
+               <p style="margin-top:.8rem"><a href="LIVE-URL" style="position:relative;z-index:1">Visit the live site</a></p> -->
+        </div>
+      </li>
+
+      <!-- ---------- Our Little Corner: personal project ---------- -->
+      <li class="card no-thumb">
+        <div>
+          <div class="badges" style="display:flex;gap:.5rem;margin-bottom:.6rem"><span class="badge">Personal project</span></div>
+          <h3><a href="https://github.com/abbiebarnhardt19/Our-Little-Corner">Our Little Corner <span class="arrow" aria-hidden="true">↗</span></a></h3>
+          <p>A private web app for couples, with a shared calendar, a photo space, and game score tracking.</p>
+          <ul class="pills" aria-label="Technologies"><li>JavaScript</li><li>Supabase</li></ul>
+        </div>
+      </li>
+
+      <!-- ---------- Coming soon: diamond art app ----------
+           No link yet, so the card isn't clickable. When the repo exists,
+           wrap the title in <a href="REPO-URL">...</a> like the cards above. -->
+      <li class="card no-thumb">
+        <div>
+          <div class="badges" style="display:flex;gap:.5rem;margin-bottom:.6rem"><span class="badge">Coming soon</span></div>
+          <h3>Diamond Art Generator</h3>
+          <p>An app that turns any uploaded photo into a custom diamond art pattern. It combines two things I love: building software and diamond painting.</p>
+        </div>
+      </li>
+    </ul>
+
+    <!-- ---------- SCREENSHOTS (shared by all projects on this page) ----------
+         Replace each placeholder <div> with a <figure class="shot"> (see style.css §8). -->
+    <section class="block" style="margin-top:2rem" aria-labelledby="screenshots-h">
+      <h2 id="screenshots-h">Screenshots</h2>
+      <div class="shots">
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have rh-desktop.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>Rolling Hills home page on desktop</span>
+          <code>assets/img/rh-desktop.png</code>
+        </div>
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have rh-mobile.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>Rolling Hills on a phone</span>
+          <code>assets/img/rh-mobile.png</code>
+        </div>
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have olc-calendar.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>Our Little Corner shared calendar</span>
+          <code>assets/img/olc-calendar.png</code>
+        </div>
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have olc-photos.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>Our Little Corner photos or game scores</span>
+          <code>assets/img/olc-photos.png</code>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <p>© <span data-year>2026</span> Abbie Barnhardt · Built by hand with HTML, CSS, and a little JavaScript.</p>
+  </footer>
+
+  <!-- Optional enhancements; the site still works if this doesn't load -->
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

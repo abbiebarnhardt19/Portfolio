@@ -1,0 +1,487 @@
+/* =====================================================================
+   Abbie Barnhardt — Portfolio stylesheet
+   ---------------------------------------------------------------------
+   ONE shared stylesheet for every page on the site.
+
+   DESIGN IDEA
+   A light "pastel blue and white" look. The background is a soft
+   pastel blue, content sits on near-white "cards", and a deeper blue is
+   used for anything that must be readable (links, buttons).
+   Signature detail: small diamond shapes (a nod to diamond art) used as
+   list bullets, nav markers and section dividers.
+
+   HOW THIS FILE IS ORGANIZED
+     1. Color + type variables  (change the whole site's look here)
+     2. Base / reset
+     3. Home page split layout (sticky left column, scrolling right)
+     4. Navigation
+     5. Cards (projects + work)
+     6. Pills, badges, buttons
+     7. Project pages
+     8. Screenshot placeholders + lightbox
+     9. Footer
+    10. Mobile / responsive rules
+    11. Reduced motion
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. VARIABLES
+   All colors were checked against WCAG AA contrast (4.5:1 for text).
+   NOTE: white text on the pastel #A7C7E7 is only 1.75:1 and FAILS,
+   so the pastel is used for fills/borders with DARK text on top, and
+   the deeper --accent-strong blue is used wherever white text is needed.
+   --------------------------------------------------------------------- */
+:root {
+  --bg:            #DCE9F6;  /* page background: light pastel blue        */
+  --surface:       #F7FAFD;  /* cards: near-white with a hint of blue     */
+  --accent:        #A7C7E7;  /* your pastel blue: fills, borders, pills   */
+  --accent-soft:   #C6DBF0;  /* lighter pastel for hovers / glows         */
+  --accent-strong: #2A5A88;  /* deep blue: links, buttons (7.2:1 w/ white)*/
+  --ink:           #13243A;  /* main text (12.7:1 on --bg)                */
+  --ink-soft:      #3A5068;  /* secondary text (6.7:1 on --bg)            */
+  --line:          #B9CFE5;  /* thin borders and dividers                 */
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif; /* headings */
+  --font-body:    "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(19, 36, 58, .06), 0 8px 24px rgba(19, 36, 58, .08);
+  --max: 1180px;             /* max width of the home page layout */
+}
+
+
+/* ---------------------------------------------------------------------
+   2. BASE / RESET
+   --------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;      /* 17px: comfortable reading size */
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Soft spotlight that follows the cursor (desktop only).
+   main.js updates --x and --y. Without JS it simply sits in the corner. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(600px circle at var(--x, 15%) var(--y, 10%),
+              rgba(255, 255, 255, .65), transparent 60%);
+}
+
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; color: var(--ink); }
+
+a { color: var(--accent-strong); text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+
+/* Clearly visible keyboard focus ring on every interactive element */
+:focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Hidden "skip to content" link for keyboard and screen-reader users */
+.skip-link {
+  position: absolute; left: -999px; top: 1rem;
+  background: var(--accent-strong); color: #fff; padding: .6rem 1rem; border-radius: 8px;
+  z-index: 100;
+}
+.skip-link:focus { left: 1rem; }
+
+/* Diamond-shaped bullets: the site's signature detail */
+.diamond-list { list-style: none; padding: 0; margin: 0; }
+.diamond-list li { position: relative; padding-left: 1.5rem; margin-bottom: .6rem; }
+.diamond-list li::before {
+  content: "";
+  position: absolute; left: .2rem; top: .62em;
+  width: .5rem; height: .5rem;
+  background: var(--accent-strong);
+  transform: rotate(45deg);  /* a rotated square = a diamond */
+  border-radius: 1px;
+}
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+
+/* ---------------------------------------------------------------------
+   3. HOME PAGE SPLIT LAYOUT
+   Left column (.intro) sticks in place on desktop; right column scrolls.
+   --------------------------------------------------------------------- */
+.split {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 4rem;
+}
+
+.intro {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 5.5rem 0 3rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.intro h1 {
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  font-weight: 600;
+  letter-spacing: -.02em;
+}
+
+.intro .role {
+  margin: .6rem 0 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--accent-strong);
+}
+
+.intro .tagline { max-width: 22rem; color: var(--ink-soft); margin: 1rem 0 0; }
+
+.content { padding: 5.5rem 0 4rem; }
+
+/* Each section on the right side of the home page */
+.section { margin-bottom: 6rem; scroll-margin-top: 2rem; }
+
+/* Section label, e.g. "ABOUT". On desktop the left nav already shows it,
+   so it's mainly for mobile, but it stays visible for clarity. */
+.section-label {
+  display: flex; align-items: center; gap: .75rem;
+  font-family: var(--font-body);
+  font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent-strong);
+  margin-bottom: 1.5rem;
+}
+.section-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+.about p { margin: 0 0 1.1rem; color: var(--ink-soft); }
+.about strong { color: var(--ink); font-weight: 600; }
+
+
+/* ---------------------------------------------------------------------
+   4. NAVIGATION (home page left column)
+   Each link has a short line in front of it. main.js adds the class
+   "active" to the link for the section you're looking at, which makes
+   the line grow and the text darken.
+   --------------------------------------------------------------------- */
+.side-nav { margin-top: 3.5rem; }
+.side-nav ul { list-style: none; margin: 0; padding: 0; }
+.side-nav a {
+  display: inline-flex; align-items: center; gap: 1rem;
+  padding: .55rem 0;
+  text-decoration: none;
+  font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.side-nav a .bar {
+  width: 2rem; height: 2px; background: var(--ink-soft); opacity: .5;
+  transition: width .25s ease, background .25s ease, opacity .25s ease;
+}
+.side-nav a:hover .bar, .side-nav a.active .bar { width: 4rem; background: var(--accent-strong); opacity: 1; }
+.side-nav a:hover, .side-nav a.active { color: var(--ink); }
+
+/* Email / LinkedIn / GitHub icons */
+.socials { display: flex; gap: 1.1rem; margin-top: auto; padding: 0; list-style: none; }
+.socials a {
+  display: grid; place-items: center;
+  width: 2.75rem; height: 2.75rem;  /* 44px = comfortable tap target */
+  border-radius: 50%;
+  color: var(--ink-soft);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  transition: transform .2s ease, color .2s ease, border-color .2s ease;
+}
+.socials a:hover { color: var(--accent-strong); border-color: var(--accent-strong); transform: translateY(-2px); }
+.socials svg { width: 1.2rem; height: 1.2rem; }
+
+/* Top bar used on project + work pages */
+.topbar {
+  max-width: 860px; margin: 0 auto; padding: 1.75rem 1.5rem 0;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+}
+.topbar .home-link { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; text-decoration: none; color: var(--ink); }
+.topbar nav a { margin-left: 1.25rem; font-size: .95rem; font-weight: 600; text-decoration: none; }
+.topbar nav a:first-child { margin-left: 0; }
+.topbar nav a:hover { text-decoration: underline; }
+
+
+/* ---------------------------------------------------------------------
+   5. CARDS
+   On desktop, hovering one card highlights it and fades the others
+   (the ":has()" rule). Browsers without :has() just skip the fade.
+   --------------------------------------------------------------------- */
+.card-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 1.25rem;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, opacity .2s ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--accent); }
+
+@media (hover: hover) {
+  .card-list:has(.card:hover) .card:not(:hover) { opacity: .6; }
+}
+
+/* Thumbnail area on each card (a placeholder until screenshots exist) */
+.card .thumb {
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent-soft), var(--accent));
+  display: grid; place-items: center;
+  color: var(--ink); font-size: .7rem; font-weight: 600; text-align: center; padding: .5rem;
+}
+.card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.card h3 { font-size: 1.25rem; font-weight: 600; }
+
+/* Makes the whole card clickable while keeping only ONE real link
+   (the title) for screen readers. */
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.card h3 a:hover, .card:hover h3 a { color: var(--accent-strong); }
+.card h3 .arrow { display: inline-block; transition: transform .2s ease; }
+.card:hover h3 .arrow { transform: translate(3px, -3px); }
+
+.card p { margin: .4rem 0 .8rem; color: var(--ink-soft); font-size: .98rem; }
+
+/* Cards without a thumbnail (work + other projects) */
+.card.no-thumb { grid-template-columns: 1fr; }
+
+/* Small text link that sits under a list, e.g. "View all professional work" */
+.more-link { display: inline-block; margin-top: 1.5rem; font-weight: 600; }
+
+
+/* ---------------------------------------------------------------------
+   6. PILLS, BADGES, BUTTONS
+   --------------------------------------------------------------------- */
+.pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.pills li {
+  background: var(--accent);    /* pastel fill...            */
+  color: var(--ink);            /* ...with dark text (8.9:1) */
+  font-size: .78rem; font-weight: 600;
+  padding: .25rem .7rem;
+  border-radius: 999px;
+}
+
+.badge {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-size: .8rem; font-weight: 600;
+  padding: .3rem .75rem;
+  border-radius: 999px;
+  border: 1px solid var(--accent-strong);
+  color: var(--accent-strong);
+  background: var(--surface);
+}
+.badge.live::before {           /* little "status light" dot */
+  content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: #2E7D4F;
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .7rem 1.15rem;
+  border-radius: 10px;
+  font-weight: 600; font-size: .95rem;
+  text-decoration: none;
+  background: var(--accent-strong);
+  color: #fff;                  /* white on deep blue = 7.2:1 */
+  border: 2px solid var(--accent-strong);
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--accent-strong); }
+.btn.ghost:hover { background: var(--accent-strong); color: #fff; }
+.btn-row { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+
+/* ---------------------------------------------------------------------
+   7. PROJECT + WORK PAGES  (single readable column)
+   --------------------------------------------------------------------- */
+.page { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+.back { display: inline-block; margin-bottom: 2rem; font-weight: 600; text-decoration: none; }
+.back:hover { text-decoration: underline; }
+
+.page-header { margin-bottom: 3rem; }
+.page-header .badges { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.page-header h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 600; letter-spacing: -.02em; }
+.page-header .lede { font-size: 1.2rem; color: var(--ink-soft); margin: 1rem 0 1.5rem; max-width: 40rem; }
+.page-header .pills { margin-bottom: 1.75rem; }
+
+/* Each content block on a project page sits on a white card */
+.block {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+.block h2 {
+  font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;
+  display: flex; align-items: center; gap: .65rem;
+}
+/* Small diamond in front of every section heading */
+.block h2::before {
+  content: ""; width: .65rem; height: .65rem; flex: none;
+  background: var(--accent); border: 2px solid var(--accent-strong);
+  transform: rotate(45deg); border-radius: 2px;
+}
+.block h3 { font-family: var(--font-body); font-size: 1.05rem; font-weight: 700; margin: 1.5rem 0 .6rem; }
+.block p { margin: 0 0 1rem; color: var(--ink-soft); }
+.block p:last-child { margin-bottom: 0; }
+
+/* Two-column table of tools and what they were used for */
+.stack-table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+.stack-table th, .stack-table td { text-align: left; padding: .7rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.stack-table th { width: 32%; color: var(--ink); font-weight: 600; }
+.stack-table td { color: var(--ink-soft); }
+.stack-table tr:last-child th, .stack-table tr:last-child td { border-bottom: 0; }
+
+/* Large highlighted number for results */
+.stat {
+  display: flex; gap: 1.25rem; align-items: center;
+  background: var(--accent-soft); border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1rem;
+}
+.stat .num { font-family: var(--font-display); font-size: 2.6rem; font-weight: 600; color: var(--ink); line-height: 1; }
+.stat p { margin: 0; color: var(--ink); }
+
+/* Gentle "note" box, e.g. for "V2 in development" */
+.note {
+  border-left: 4px solid var(--accent-strong);
+  background: var(--accent-soft);
+  padding: 1rem 1.25rem; border-radius: 0 10px 10px 0; margin: 1rem 0;
+  color: var(--ink);
+}
+
+/* Two side-by-side columns (e.g. V1 vs V2 features) */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+
+
+/* ---------------------------------------------------------------------
+   8. SCREENSHOTS
+   Until you have real images, each screenshot is a dashed box that says
+   what the image should show.
+
+   TO ADD A REAL SCREENSHOT, replace the whole <div class="shot-placeholder">
+   with:
+     <figure class="shot">
+       <img src="../assets/img/FILE-NAME.png" alt="Describe the image" loading="lazy">
+       <figcaption>Short caption</figcaption>
+     </figure>
+   Clicking any img inside .shot opens it full-size (see main.js).
+   --------------------------------------------------------------------- */
+.shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.shots.phone { grid-template-columns: repeat(3, 1fr); }  /* tall iPhone screenshots */
+
+.shot-placeholder {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .4rem;
+  aspect-ratio: 16 / 10;
+  padding: 1rem;
+  text-align: center;
+  border: 2px dashed var(--accent-strong);
+  border-radius: 12px;
+  background: repeating-linear-gradient(45deg, var(--surface), var(--surface) 12px, #EEF4FA 12px, #EEF4FA 24px);
+  color: var(--ink-soft);
+  font-size: .85rem;
+}
+.shots.phone .shot-placeholder { aspect-ratio: 9 / 19.5; }
+.shot-placeholder strong { color: var(--ink); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+.shot-placeholder code { font-size: .75rem; background: var(--accent-soft); padding: .1rem .4rem; border-radius: 4px; }
+
+.shot { margin: 0; }
+.shot img {
+  display: block; width: 100%; height: auto;
+  border-radius: 12px; border: 1px solid var(--line);
+  cursor: zoom-in;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.shot img:hover { transform: scale(1.015); box-shadow: var(--shadow); }
+.shot figcaption { font-size: .85rem; color: var(--ink-soft); margin-top: .5rem; }
+
+/* Full-screen image viewer (created by main.js) */
+.lightbox {
+  position: fixed; inset: 0; z-index: 50;
+  display: none; place-items: center;
+  padding: 2rem;
+  background: rgba(19, 36, 58, .85);
+}
+.lightbox.open { display: grid; }
+.lightbox img { max-width: 100%; max-height: 85vh; border-radius: 12px; background: #fff; }
+.lightbox p { color: #fff; text-align: center; margin: .75rem 0 0; }
+.lightbox button {
+  position: absolute; top: 1rem; right: 1rem;
+  width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  border: 0; background: #fff; color: var(--ink); font-size: 1.5rem; cursor: pointer;
+}
+
+
+/* ---------------------------------------------------------------------
+   9. FOOTER
+   --------------------------------------------------------------------- */
+.site-footer { font-size: .85rem; color: var(--ink-soft); padding: 2rem 0; }
+.page + .site-footer { max-width: 860px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+
+
+/* ---------------------------------------------------------------------
+   10. RESPONSIVE
+   Below 1024px the split layout stacks into one column.
+   --------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .split { grid-template-columns: 1fr; gap: 0; padding: 0 1.5rem; }
+  .intro { position: static; height: auto; padding: 3.5rem 0 1rem; }
+  .side-nav { display: none; }                 /* sections just stack on mobile */
+  .socials { margin-top: 1.75rem; }
+  .content { padding-top: 2.5rem; }
+  .section { margin-bottom: 4rem; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 1rem; }
+  .card { grid-template-columns: 1fr; }        /* thumbnail on top */
+  .card .thumb { aspect-ratio: 16 / 9; }
+  .block { padding: 1.4rem; }
+  .cols, .shots { grid-template-columns: 1fr; }
+  .shots.phone { grid-template-columns: repeat(2, 1fr); }
+  .stack-table th { width: 40%; }
+  .topbar nav a { margin-left: .9rem; font-size: .9rem; }
+}
+
+/* Touch screens: turn off hover-only effects */
+@media (hover: none) {
+  body::before { display: none; }
+  .card:hover { transform: none; box-shadow: none; }
+}
+
+
+/* ---------------------------------------------------------------------
+   11. REDUCED MOTION
+   Respects visitors who turn motion down in their device settings.
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

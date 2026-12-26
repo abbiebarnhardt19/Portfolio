@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page setup -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- makes the page scale correctly on phones -->
+  <title>Optical Illusion Classifier · Abbie Barnhardt</title>
+  <meta name="description" content="Optical Illusion Classifier: transfer-learning models and Grad-CAM heatmaps that test how training data shapes what a neural network sees.">  <!-- shown in Google search results -->
+  <meta name="theme-color" content="#DCE9F6">  <!-- tints the browser bar on mobile -->
+
+  <!-- Fonts: Fraunces (headings) and Inter (body text) from Google Fonts.
+       If they fail to load, the fallbacks in style.css are used instead. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- The one shared stylesheet for the whole site.
+       "../" means "go up one folder", because this page lives in projects/ -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ TOP BAR (shared by project + work pages) ============ -->
+  <header class="topbar">
+    <a class="home-link" href="../index.html">Abbie Barnhardt</a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../work.html">Work</a>
+      <a href="../assets/Abbie_Barnhardt_Resume.pdf">Résumé</a>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       PROJECT PAGE: Optical Illusion Classifier
+       Section order: Overview → Problem → Tech stack → Key features
+                      → Results → Screenshots
+       This is the one project page WITH a Results section.
+       Each section is a white ".block" card.
+       ===================================================================== -->
+  <main id="main" class="page">
+    <a class="back" href="../index.html#projects">← Back to projects</a>
+
+    <!-- ---------- PAGE HEADER: badges, title, summary, tech, links ---------- -->
+    <header class="page-header">
+      <div class="badges"><span class="badge">Class project · CSC5015</span><span class="badge">Machine learning</span></div>
+      <h1>Optical Illusion Classifier</h1>
+      <p class="lede">What does a neural network see in an image that can be read two ways? I trained six classifiers on different data and used Grad-CAM to find out.</p>
+      <ul class="pills" aria-label="Technologies"><li>Python</li><li>TensorFlow</li><li>Keras</li><li>MobileNetV2</li><li>Grad-CAM</li><li>NumPy</li><li>Matplotlib</li></ul>
+      <div class="btn-row"><a class="btn" href="https://github.com/abbiebarnhardt19/Optical-Illusion-Classifier">View on GitHub</a></div>
+    </header>
+
+    <!-- ---------- OVERVIEW ---------- -->
+    <section class="block" id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Overview</h2>
+      <p>Optical illusions such as an image that reads as either an elephant or a village are ambiguous for people too. This project uses them to test a question that matters for any real-world model: <strong>how much does the training data decide what a model sees?</strong></p>
+    </section>
+
+    <!-- ---------- THE PROBLEM ---------- -->
+    <section class="block" id="problem" aria-labelledby="problem-h">
+      <h2 id="problem-h">The problem</h2>
+      <p>Models are often treated as objective, but they learn the biases in their training data. Illusions make that visible, because there's no single &ldquo;correct&rdquo; answer, only the interpretation the model has learned to prefer.</p>
+    </section>
+
+    <!-- ---------- TECH STACK ---------- -->
+    <section class="block" id="stack" aria-labelledby="stack-h">
+      <h2 id="stack-h">Tech stack</h2>
+      <table class="stack-table">
+        <tbody>
+          <tr><th scope="row">TensorFlow &amp; Keras</th><td>Model building, training, and fine-tuning</td></tr>
+          <tr><th scope="row">MobileNetV2</th><td>Pretrained base network for transfer learning</td></tr>
+          <tr><th scope="row">Grad-CAM</th><td>Heatmaps showing which pixels drove each prediction</td></tr>
+          <tr><th scope="row">NumPy &amp; Matplotlib</th><td>Image transforms, repeated-trial analysis, and charts</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ---------- KEY FEATURES ---------- -->
+    <section class="block" id="features" aria-labelledby="features-h">
+      <h2 id="features-h">Key features</h2>
+      <ul class="diamond-list">
+        <li>Six MobileNetV2 transfer-learning classifiers, each trained on a different image set</li>
+        <li>Test images in three versions: <strong>original</strong>, <strong>color-inverted</strong>, and <strong>rotated 180°</strong></li>
+        <li>Up to 50 repeated trials per image version to measure how consistent each prediction is</li>
+        <li>Grad-CAM heatmaps that explain each prediction visually</li>
+      </ul>
+    </section>
+
+    <!-- ---------- RESULTS ----------
+         The .stat box shows one big highlighted number.
+         To add another, copy the whole <div class="stat">...</div>. -->
+    <section class="block" id="results" aria-labelledby="results-h">
+      <h2 id="results-h">Results</h2>
+      <div class="stat">
+        <span class="num">49/50</span>
+        <p>runs where the elephant-vs-village model chose <strong>village</strong> on the original illusion image</p>
+      </div>
+      <p>The consistent results show that a model's training data shapes how it reads an ambiguous image, and the Grad-CAM heatmaps show which regions it focused on to get there.</p>
+      <!-- Add more findings from your write-up here, e.g. how inversion or rotation changed predictions -->
+    </section>
+
+    <!-- ---------- SCREENSHOTS ----------
+         "shots" = 2 wide boxes per row (1 per row on phones).
+         Replace each placeholder <div> with a <figure class="shot"> (see style.css §8). -->
+    <section class="block" id="screenshots" aria-labelledby="screenshots-h">
+      <h2 id="screenshots-h">Screenshots</h2>
+      <div class="shots">
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have oi-original.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>The original elephant / village illusion image</span>
+          <code>assets/img/oi-original.png</code>
+        </div>
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have oi-gradcam-original.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>Grad-CAM heatmap on the original image</span>
+          <code>assets/img/oi-gradcam-original.png</code>
+        </div>
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have oi-gradcam-variants.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>Grad-CAM heatmaps on the inverted and rotated versions</span>
+          <code>assets/img/oi-gradcam-variants.png</code>
+        </div>
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have oi-trials-chart.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>Chart of predictions across the 50 trials</span>
+          <code>assets/img/oi-trials-chart.png</code>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <p>© <span data-year>2026</span> Abbie Barnhardt · Built by hand with HTML, CSS, and a little JavaScript.</p>
+  </footer>
+
+  <!-- Optional enhancements; the site still works if this doesn't load -->
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

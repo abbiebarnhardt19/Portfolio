@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page setup -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- makes the page scale correctly on phones -->
+  <title>Throughline · Abbie Barnhardt</title>
+  <meta name="description" content="Throughline: a full-stack symptom and medication tracker with patient and provider roles, built with React, Express, and MongoDB.">  <!-- shown in Google search results -->
+  <meta name="theme-color" content="#DCE9F6">  <!-- tints the browser bar on mobile -->
+
+  <!-- Fonts: Fraunces (headings) and Inter (body text) from Google Fonts.
+       If they fail to load, the fallbacks in style.css are used instead. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- The one shared stylesheet for the whole site.
+       "../" means "go up one folder", because this page lives in projects/ -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ TOP BAR (shared by project + work pages) ============ -->
+  <header class="topbar">
+    <a class="home-link" href="../index.html">Abbie Barnhardt</a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../work.html">Work</a>
+      <a href="../assets/Abbie_Barnhardt_Resume.pdf">Résumé</a>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       PROJECT PAGE: Throughline
+       Section order: Overview → Problem → Tech stack → Key features
+                      → (Results, only when there are results) → Screenshots
+       No Results section: the app isn't deployed, so there are no user numbers.
+       Each section is a white ".block" card.
+       ===================================================================== -->
+  <main id="main" class="page">
+    <a class="back" href="../index.html#projects">← Back to projects</a>
+
+    <!-- ---------- PAGE HEADER: badges, title, summary, tech, links ----------
+         Only a GitHub button, since Throughline isn't deployed yet.
+         If you deploy it later, add a second button:
+         <a class="btn ghost" href="LIVE-URL">View live site</a> -->
+    <header class="page-header">
+      <div class="badges"><span class="badge">Class project</span><span class="badge">Full-stack</span></div>
+      <h1>Throughline</h1>
+      <p class="lede">A full-stack symptom and medication tracker where patients log their health and assigned providers can review it, with access enforced at every layer.</p>
+      <ul class="pills" aria-label="Technologies"><li>React</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Mongoose</li><li>JWT</li></ul>
+      <!-- CHECK: confirm the exact repo name on GitHub -->
+      <div class="btn-row"><a class="btn" href="https://github.com/abbiebarnhardt19/Throughline">View on GitHub</a></div>
+    </header>
+
+    <!-- ---------- OVERVIEW ---------- -->
+    <section class="block" id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Overview</h2>
+      <p>Throughline is a web application with two types of users. <strong>Patients</strong> log symptoms and medications. <strong>Providers</strong> get read-only access to the patients assigned to them. I built the whole thing myself: the React front end, the Express API, the MongoDB data model, and authentication.</p>
+    </section>
+
+    <!-- ---------- THE PROBLEM ---------- -->
+    <section class="block" id="problem" aria-labelledby="problem-h">
+      <h2 id="problem-h">The problem</h2>
+      <p>Health data is personal, and sharing it with a care provider shouldn't mean giving up control of it. The challenge was letting a provider see a patient's history while guaranteeing they can't see anyone else's, and can't change anything.</p>
+    </section>
+
+    <!-- ---------- TECH STACK ---------- -->
+    <section class="block" id="stack" aria-labelledby="stack-h">
+      <h2 id="stack-h">Tech stack</h2>
+      <table class="stack-table">
+        <tbody>
+          <tr><th scope="row">React</th><td>Front end, including protected routes and severity tracking meters</td></tr>
+          <tr><th scope="row">Node.js &amp; Express</th><td>REST API and custom middleware</td></tr>
+          <tr><th scope="row">MongoDB &amp; Mongoose</th><td>Database, with validation schemas for every record type</td></tr>
+          <tr><th scope="row">JSON Web Tokens</th><td>Stateless authentication</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ---------- KEY FEATURES ---------- -->
+    <section class="block" id="features" aria-labelledby="features-h">
+      <h2 id="features-h">Key features</h2>
+      <ul class="diamond-list">
+        <li><strong>Role-based access control:</strong> separate patient and provider roles, checked by custom middleware</li>
+        <li><strong>Ownership checks:</strong> a record is visible only to its patient or that patient's assigned provider, and providers are read-only</li>
+        <li><strong>Query-level scoping:</strong> every database query is filtered to the signed-in user, so data can't leak through a missed check</li>
+        <li><strong>Enumeration protection:</strong> unauthorized lookups return 404 instead of 403, so the API doesn't reveal whether an account exists</li>
+        <li><strong>Centralized error handling</strong> for validation errors, duplicate keys, and invalid or expired tokens</li>
+      </ul>
+    </section>
+
+    <!-- ---------- SCREENSHOTS ----------
+         "shots" (no "phone") = 2 wide boxes per row, sized for desktop browser screenshots.
+         Replace each placeholder <div> with a <figure class="shot"> (see style.css §8). -->
+    <section class="block" id="screenshots" aria-labelledby="screenshots-h">
+      <h2 id="screenshots-h">Screenshots</h2>
+      <div class="shots">
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have tl-patient-log.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>Patient view: symptom log with severity meter</span>
+          <code>assets/img/tl-patient-log.png</code>
+        </div>
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have tl-patient-meds.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>Patient view: medication list</span>
+          <code>assets/img/tl-patient-meds.png</code>
+        </div>
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have tl-provider-roster.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>Provider view: patient roster</span>
+          <code>assets/img/tl-provider-roster.png</code>
+        </div>
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have tl-provider-history.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>Provider view: read-only patient history</span>
+          <code>assets/img/tl-provider-history.png</code>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <p>© <span data-year>2026</span> Abbie Barnhardt · Built by hand with HTML, CSS, and a little JavaScript.</p>
+  </footer>
+
+  <!-- Optional enhancements; the site still works if this doesn't load -->
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

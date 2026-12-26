@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page setup -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- makes the page scale correctly on phones -->
+  <title>Professional Work · Abbie Barnhardt</title>
+  <meta name="description" content="Professional data work by Abbie Barnhardt at Region One Planning Council.">  <!-- shown in Google search results -->
+  <meta name="theme-color" content="#DCE9F6">  <!-- tints the browser bar on mobile -->
+
+  <!-- Fonts: Fraunces (headings) and Inter (body text) from Google Fonts.
+       If they fail to load, the fallbacks in style.css are used instead. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- The one shared stylesheet for the whole site -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ TOP BAR (shared by project + work pages) ============ -->
+  <header class="topbar">
+    <a class="home-link" href="index.html">Abbie Barnhardt</a>
+    <nav aria-label="Main">
+      <a href="index.html#projects">Projects</a>
+      <a href="work.html">Work</a>
+      <a href="assets/Abbie_Barnhardt_Resume.pdf">Résumé</a>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       PROFESSIONAL WORK: public work from Region One Planning Council.
+       Only links to PUBLIC pages. Don't add screenshots of internal or
+       non-public data.
+       ===================================================================== -->
+  <main id="main" class="page">
+    <a class="back" href="index.html#work">← Back home</a>
+
+    <header class="page-header">
+      <div class="badges"><span class="badge">Region One Planning Council</span><span class="badge">2023 – present</span></div>
+      <h1>Professional work</h1>
+      <p class="lede">I joined Region One Planning Council as a data analytics intern for three summers and now work there full-time as a Data Intelligence Specialist.</p>
+    </header>
+
+    <!-- ---------- HEALTH ATLAS ---------- -->
+    <section class="block" id="atlas" aria-labelledby="atlas-h">
+      <h2 id="atlas-h">Regional Health Atlas</h2>
+      <p>A public health data platform with 100+ users inside and outside the organization.</p>
+      <h3>My role</h3>
+      <ul class="diamond-list">
+        <li>Project lead: I manage data updates, dashboard maintenance, and technical troubleshooting</li>
+      </ul>
+      <div class="btn-row" style="margin-top:1.25rem"><a class="btn" href="https://r1.metop.io/">Visit the Health Atlas</a></div>
+    </section>
+
+    <!-- ---------- DATA DASHBOARD ---------- -->
+    <section class="block" id="dashboard" aria-labelledby="dashboard-h">
+      <h2 id="dashboard-h">Data Dashboard</h2>
+      <p>An interactive Python and Dash dashboard covering four years of quarterly data collected from 38 organizations.</p>
+      <h3>My role</h3>
+      <ul class="diamond-list">
+        <li>Developed and maintained the current live version</li>
+        <li>Designed and built a replacement from scratch, with a redesigned pipeline, a modular codebase that makes adding new data simpler, and clearer visuals</li>
+        <li>Resolve data quality issues with Pandas and NumPy, such as inconsistent formatting, incorrect values, and quarter-to-quarter discrepancies</li>
+      </ul>
+      <p class="note">The link below is the earlier version, which I built and still maintain. The new version hasn't been deployed yet.</p>
+      <div class="btn-row"><a class="btn" href="https://wccmhb-data-dashboard-de628f867f23.herokuapp.com/">View the live dashboard</a></div>
+    </section>
+
+    <!-- ---------- CRASH REPORT ---------- -->
+    <section class="block" id="crash" aria-labelledby="crash-h">
+      <h2 id="crash-h">Crash Economic Impact Analysis</h2>
+      <div class="stat"><span class="num">$872M</span><p>in estimated tangible crash costs in the region from 2017 to 2022, or <strong>$3.8B</strong> including lost quality of life</p></div>
+      <h3>My role (co-author)</h3>
+      <ul class="diamond-list">
+        <li>Sourced the data and adapted a published methodology to the region</li>
+        <li>Performed the cost calculations</li>
+        <li>Wrote the person-related costs and congestion costs sections</li>
+      </ul>
+      <div class="btn-row" style="margin-top:1.25rem"><a class="btn" href="https://r1planning.org/media/x3nbrjzf/economic-impact-analysis-technical-report-designed-final-10-21-26.pdf">Read the report (PDF)</a></div>
+    </section>
+
+    <!-- ---------- INTERNSHIP ---------- -->
+    <section class="block" id="internship" aria-labelledby="intern-h">
+      <h2 id="intern-h">Data analytics internships (summers 2023 – 2025)</h2>
+      <ul class="diamond-list">
+        <li>Designed and delivered 75+ visualizations and dashboards for regional planning, grant reporting, and decision-making</li>
+        <li>Replaced static annual reports with interactive Python and Dash dashboards</li>
+        <li>Built machine learning workflows analyzing 30+ demographic and policy variables</li>
+        <li>Consolidated multiple scripts into one automated pipeline, reducing code complexity by 67%</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <p>© <span data-year>2026</span> Abbie Barnhardt · Built by hand with HTML, CSS, and a little JavaScript.</p>
+  </footer>
+
+  <!-- Optional enhancements; the site still works if this doesn't load -->
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

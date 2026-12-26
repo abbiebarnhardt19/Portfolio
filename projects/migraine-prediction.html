@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page setup -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- makes the page scale correctly on phones -->
+  <title>Migraine Prediction · Abbie Barnhardt</title>
+  <meta name="description" content="Migraine Prediction: machine learning models that test whether weather and air quality can predict migraines.">  <!-- shown in Google search results -->
+  <meta name="theme-color" content="#DCE9F6">  <!-- tints the browser bar on mobile -->
+
+  <!-- Fonts: Fraunces (headings) and Inter (body text) from Google Fonts.
+       If they fail to load, the fallbacks in style.css are used instead. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- The one shared stylesheet for the whole site.
+       "../" means "go up one folder", because this page lives in projects/ -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ TOP BAR (shared by project + work pages) ============ -->
+  <header class="topbar">
+    <a class="home-link" href="../index.html">Abbie Barnhardt</a>
+    <nav aria-label="Main">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../work.html">Work</a>
+      <a href="../assets/Abbie_Barnhardt_Resume.pdf">Résumé</a>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       PROJECT PAGE: Migraine Prediction
+       Section order: Overview → Problem → Tech stack → Key features
+                      → (Results, only when there are results) → Screenshots
+       No Results section yet. To add one, copy the Results block from
+       optical-illusion-classifier.html and paste it above SCREENSHOTS.
+       Each section is a white ".block" card.
+       ===================================================================== -->
+  <main id="main" class="page">
+    <a class="back" href="../index.html#projects">← Back to projects</a>
+
+    <!-- ---------- PAGE HEADER: badges, title, summary, tech, links ---------- -->
+    <header class="page-header">
+      <div class="badges"><span class="badge">Class project</span><span class="badge">Data science</span></div>
+      <h1>Migraine Prediction</h1>
+      <p class="lede">Can the weather predict a migraine? I combined API data with headache history and built models to find out.</p>
+      <ul class="pills" aria-label="Technologies"><li>Python</li><li>Pandas</li><li>TensorFlow/Keras</li><li>scikit-learn</li><li>LSTM</li><li>PCA</li><li>Tableau</li></ul>
+      <div class="btn-row"><a class="btn" href="https://github.com/abbiebarnhardt19/Migraine-Prediction-ML">View on GitHub</a></div>
+    </header>
+
+    <!-- ---------- OVERVIEW ---------- -->
+    <section class="block" id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Overview</h2>
+      <p>This project brings together two class projects that explore whether environmental factors help predict migraines. I collected weather and air quality data through APIs, joined it with headache history, and compared models with and without the environmental features.</p>
+      <p class="note">This work is designed to connect to Trendy Headaches later, so predictions could eventually appear inside the app.</p>
+    </section>
+
+    <!-- ---------- THE PROBLEM ---------- -->
+    <section class="block" id="problem" aria-labelledby="problem-h">
+      <h2 id="problem-h">The problem</h2>
+      <p>Many people with migraines suspect weather is a trigger, but it's hard to tell from memory. This project tests that idea with data instead of guesswork.</p>
+    </section>
+
+    <!-- ---------- TECH STACK ---------- -->
+    <section class="block" id="stack" aria-labelledby="stack-h">
+      <h2 id="stack-h">Tech stack</h2>
+      <table class="stack-table">
+        <tbody>
+          <tr><th scope="row">Python, Pandas, NumPy</th><td>Data collection, cleaning, and feature engineering</td></tr>
+          <tr><th scope="row">Weather &amp; air quality APIs</th><td>Temperature, humidity, pressure, precipitation, PM2.5, PM10, and ozone</td></tr>
+          <tr><th scope="row">TensorFlow &amp; Keras</th><td>LSTM models for time-series prediction</td></tr>
+          <tr><th scope="row">scikit-learn</th><td>PCA for dimensionality reduction, plus logistic regression</td></tr>
+          <tr><th scope="row">Tableau</th><td>Feature analysis and visual exploration</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ---------- KEY FEATURES ---------- -->
+    <section class="block" id="features" aria-labelledby="features-h">
+      <h2 id="features-h">Key features</h2>
+      <ul class="diamond-list">
+        <li>API data collection for weather and air quality, joined to headache history by date</li>
+        <li>Two LSTM models: one trained on headache history alone, and one that adds weather and air quality</li>
+        <li>A PCA and logistic regression pipeline to reduce and test the feature set</li>
+        <li>A Tableau workbook exploring correlations, seasonal trends, and feature importance</li>
+      </ul>
+    </section>
+
+    <!-- ---------- SCREENSHOTS ----------
+         "shots" = 2 wide boxes per row (1 per row on phones).
+         Replace each placeholder <div> with a <figure class="shot"> (see style.css §8). -->
+    <section class="block" id="screenshots" aria-labelledby="screenshots-h">
+      <h2 id="screenshots-h">Screenshots</h2>
+      <div class="shots">
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have mp-tableau-weather.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>Tableau: weather factors vs. migraine frequency</span>
+          <code>assets/img/mp-tableau-weather.png</code>
+        </div>
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have mp-tableau-trends.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>Tableau: seasonal or temporal trends</span>
+          <code>assets/img/mp-tableau-trends.png</code>
+        </div>
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have mp-model-compare.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>Model comparison chart (history only vs. with environment)</span>
+          <code>assets/img/mp-model-compare.png</code>
+        </div>
+        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have mp-pca.png -->
+        <div class="shot-placeholder">
+          <strong>Screenshot</strong>
+          <span>PCA explained-variance or feature-importance chart</span>
+          <code>assets/img/mp-pca.png</code>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <p>© <span data-year>2026</span> Abbie Barnhardt · Built by hand with HTML, CSS, and a little JavaScript.</p>
+  </footer>
+
+  <!-- Optional enhancements; the site still works if this doesn't load -->
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
