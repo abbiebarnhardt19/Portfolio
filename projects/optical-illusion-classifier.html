@@ -102,33 +102,31 @@
     <!-- ---------- SCREENSHOTS ----------
          "shots" = 2 wide boxes per row (1 per row on phones).
          Replace each placeholder <div> with a <figure class="shot"> (see style.css §8). -->
-    <section class="block" id="screenshots" aria-labelledby="screenshots-h">
+    <section class="lock" id="screenshots" aria-labelledby="screenshots-h">
       <h2 id="screenshots-h">Screenshots</h2>
       <div class="shots">
-        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have oi-original.png -->
-        <div class="shot-placeholder">
-          <strong>Screenshot</strong>
-          <span>The original elephant / village illusion image</span>
-          <code>assets/img/oi-original.png</code>
-        </div>
-        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have oi-gradcam-original.png -->
-        <div class="shot-placeholder">
-          <strong>Screenshot</strong>
-          <span>Grad-CAM heatmap on the original image</span>
-          <code>assets/img/oi-gradcam-original.png</code>
-        </div>
-        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have oi-gradcam-variants.png -->
-        <div class="shot-placeholder">
-          <strong>Screenshot</strong>
-          <span>Grad-CAM heatmaps on the inverted and rotated versions</span>
-          <code>assets/img/oi-gradcam-variants.png</code>
-        </div>
-        <!-- PLACEHOLDER: replace with a <figure class="shot"> once you have oi-trials-chart.png -->
-        <div class="shot-placeholder">
-          <strong>Screenshot</strong>
-          <span>Chart of predictions across the 50 trials</span>
-          <code>assets/img/oi-trials-chart.png</code>
-        </div>
+
+
+        <figure class="shot">
+            <img src="../assets/img/oic-test-img.jpg" alt="Optical illusion showing either a tree or a village" loading="lazy">
+            <figcaption>Base image</figcaption>
+        </figure>
+
+        <figure class="shot">
+            <img src="../assets/img/oic-results.jpg" alt="Classifier results grouped by image mutation" loading="lazy">
+            <figcaption>Classifier result distribution</figcaption>
+        </figure>
+
+        <figure class="shot">
+            <img src="../assets/img/oic-og-heatmap.jpg" alt="Classifier results on base image" loading="lazy">
+            <figcaption>Classifier results on base image</figcaption>
+        </figure>
+
+        <figure class="shot">
+            <img src="../assets/img/oic-invert-heatmap.jpg" alt="Classifier results on color inverted image" loading="lazy">
+            <figcaption>Classifier results on color inverted image</figcaption>
+        </figure>
+
       </div>
     </section>
   </main>

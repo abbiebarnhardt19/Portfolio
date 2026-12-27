@@ -255,7 +255,18 @@ a:hover { color: var(--ink); }
   display: grid; place-items: center;
   color: var(--ink); font-size: .7rem; font-weight: 600; text-align: center; padding: .5rem;
 }
-.card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+/* When a real image is inside, remove the padding so no gradient shows around it */
+.card .thumb:has(img) { padding: 0; }
+
+/* object-fit: cover fills the box and crops the overflow.
+   object-position picks which part stays visible: "center" shows the middle. */
+.card .thumb img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
 
 .card h3 { font-size: 1.25rem; font-weight: 600; }
 
